@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+let THREE;
 
 // Wait only for type used above the fold and the first opportunity to draw the rings.
 const heroFonts = Promise.allSettled([
@@ -15,7 +15,7 @@ const heroCanvas = document.querySelector('#hero-rings');
 const ringFallback = document.querySelector('.ring-fallback');
 let ringCleanup = null;
 
-function initGlassRings() {
+async function initGlassRings(context) {
   if (!heroCanvas) return;
 
   try {
@@ -24,12 +24,14 @@ function initGlassRings() {
     camera.position.set(0, 0, 12);
 
     const renderer = new THREE.WebGLRenderer({
-      canvas: heroCanvas,
+      canvas: heroCanvas, context,
       antialias: true,
       alpha: true,
       powerPreference: 'high-performance'
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    // Give input and the intro a paint opportunity before constructing the tube.
+    if (window.scheduler?.yield) await window.scheduler.yield();
     // A continuous trefoil keeps the three lobes woven over and under each other.
     class GlassPath extends THREE.Curve {
       getPoint(t, point = new THREE.Vector3()) {
@@ -407,7 +409,7 @@ function initGlassRings() {
         accents.lobeGlow.value.setScalar(0);
         accents.pulse.value.y = 1;
       }
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || context.isContextLost()) return;
       if (still) renderer.render(scene, camera);
       else frame = requestAnimationFrame(animate);
     }
@@ -434,6 +436,16 @@ function initGlassRings() {
       refresh();
     });
     visibilityObserver.observe(heroCanvas);
+    heroCanvas.addEventListener('webglcontextlost', () => {
+      cancelAnimationFrame(frame);
+      heroCanvas.style.visibility = 'hidden';
+      ringFallback.style.display = 'block';
+    }, options);
+    heroCanvas.addEventListener('webglcontextrestored', () => {
+      heroCanvas.style.visibility = '';
+      ringFallback.style.display = 'none';
+      refresh();
+    }, options);
     document.addEventListener('visibilitychange', refresh, options);
     reducedMotionQuery.addEventListener('change', refresh, options);
 
@@ -453,39 +465,39 @@ function initGlassRings() {
     }, options);
     if (import.meta.hot) import.meta.hot.dispose(ringCleanup);
   } catch (error) {
-    console.warn('WebGL glass sculpture unavailable:', error);
-    heroCanvas.style.display = 'none';
-    if (ringFallback) ringFallback.style.display = 'grid';
+    showStaticRings(error);
   }
 }
 
-if (!window.matchMedia) {
-  if (ringFallback) ringFallback.style.display = 'grid';
-  if (heroCanvas) heroCanvas.style.display = 'none';
-} else {
-  initGlassRings();
+function showStaticRings(error) {
+  if (error) console.warn('Using static glass sculpture.', error);
+  heroCanvas.style.display = 'none';
+  ringFallback.style.display = 'block';
 }
 
-heroFonts.then(() => requestAnimationFrame(() => requestAnimationFrame(window.finishIntro)));
-
-// Intersection Observer for scroll animations
-const observerOptions = {
-  root: null,
-  rootMargin: '0px',
-  threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries, observer) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+async function startGraphics() {
+  // Start immediately, independently of navigation and form setup.
+  const context = heroCanvas.getContext('webgl2', {
+    alpha: true, antialias: true, powerPreference: 'high-performance'
   });
-}, observerOptions);
+  if (!context) return showStaticRings();
+  THREE = await import('./src/graphics.js');
+  await initGlassRings(context);
 
-document.querySelectorAll('.fade-in').forEach(element => {
-  observer.observe(element);
-});
+  const mailObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    try {
+      initMailArtwork(entry.target);
+    } catch (error) {
+      console.warn('Using the static envelope preview.', error);
+    }
+  }, { rootMargin: '400px' });
+  mailObserver.observe(document.querySelector('.mail-art'));
+}
+
+startGraphics().catch(showStaticRings);
+heroFonts.then(() => requestAnimationFrame(() => requestAnimationFrame(window.finishIntro)));
 
 // Mobile menu toggle
 const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
@@ -497,7 +509,15 @@ function toggleMobileNav() {
   mobileMenuBtn?.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
 }
 
-mobileMenuBtn?.addEventListener('click', toggleMobileNav);
+mobileMenuBtn?.addEventListener('click', () => {
+  toggleMobileNav();
+  if (navLinks.classList.contains('nav-open')) navLinks.querySelector('a').focus();
+});
+document.querySelector('.navbar').addEventListener('focusout', event => {
+  if (navLinks.classList.contains('nav-open') && !event.currentTarget.contains(event.relatedTarget)) {
+    toggleMobileNav();
+  }
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navLinks.classList.contains('nav-open')) {
     toggleMobileNav();
@@ -655,23 +675,23 @@ function revealSection(layout, selector, stagger, offset) {
         { opacity: 0, translate: offset ?? (rise ? '0 12px' : 'none') },
         { opacity: 1, translate: 'none' }
       ], {
-        duration: 520,
-        delay: index * stagger,
+        duration: 410,
+        delay: Math.min(index * stagger, 150),
         easing: 'cubic-bezier(.2,.75,.25,1)',
         fill: 'backwards'
       });
     });
-  }, { threshold: 0.05 });
+  }, { rootMargin: '0px 0px 180px' });
   revealObserver.observe(layout);
 }
 
-revealSection(document.querySelector('.about-layout'), '.about-intro > *, .expertise li', 120);
-revealSection(document.querySelector('.skills-layout'), '.liquid-light, .skills-grid > li', 100);
+revealSection(document.querySelector('.about-layout'), '.about-intro > *, .expertise li', 40);
+revealSection(document.querySelector('.skills-layout'), '.liquid-light, .skills-grid > li', 35);
 
 revealSection(
   document.querySelector('.experience-layout'),
   '.liquid-light, .job-node, .job-line, .job-panel, .job-header, .contributions li, .job-stack',
-  110
+  25
 );
 
 // Keep labels readable if a local logo is unavailable.
@@ -684,8 +704,13 @@ document.querySelectorAll('.skill-badges img').forEach(logo => {
   else logo.addEventListener('error', fallback, { once: true });
 });
 
+const decorationObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle('offscreen', !entry.isIntersecting);
+});
+document.querySelectorAll('#experience, #certifications').forEach(section => decorationObserver.observe(section));
+
 // Project demos use CSS timelines. Only visible previews need to advance.
-revealSection(document.querySelector('.projects-layout'), '.liquid-light, .projects-grid > li', 120);
+revealSection(document.querySelector('.projects-layout'), '.liquid-light, .projects-grid > li', 40);
 
 const projectGrid = document.querySelector('.projects-grid');
 const projectDialog = document.querySelector('.project-dialog');
@@ -762,7 +787,7 @@ const certLayout = document.querySelector('.cert-layout');
 const certDialog = document.querySelector('.cert-dialog');
 const certClose = certDialog.querySelector('.cert-close');
 certLayout.querySelectorAll('.certifications-grid > li').forEach(trackGlassLight);
-revealSection(certLayout, '.liquid-light, .certifications-grid > li', 120, '0 25px');
+revealSection(certLayout, '.liquid-light, .certifications-grid > li', 40, '0 25px');
 
 let credentialTrigger;
 certLayout.addEventListener('click', event => {
@@ -900,10 +925,10 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       const start = item === contactForm ? 'translateX(20px)' :
         item.matches('.mail-art') ? 'scale(.94)' : 'translateY(20px)';
       item.animate([{ opacity: 0, transform: start }, { opacity: 1, transform: 'none' }], {
-        duration: 680, delay: index * 110, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards'
+        duration: 440, delay: item === contactForm ? 45 : index * 30, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards'
       });
     });
-  }, { threshold: .04 });
+  }, { rootMargin: '0px 0px 180px' });
   entrance.observe(contactSection);
 }
 
@@ -1129,12 +1154,6 @@ function initMailArtwork(container) {
     resources.forEach(resource => resource.dispose());
     renderer.dispose();
   }, options);
-}
-
-try {
-  initMailArtwork(document.querySelector('.mail-art'));
-} catch (error) {
-  console.warn('Using the static envelope preview.', error);
 }
 
 // Preserve the two original text nodes, including their kerning and selection.
