@@ -6,203 +6,683 @@
   <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aishwarya Valsangkar - Software Developer Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Release the page even if the entry module or a font never arrives.
+    const root = document.documentElement;
+    root.classList.add('loading');
+    const loadFallback = setTimeout(() => root.classList.remove('loading'), 4000);
+    window.finishIntro = () => {
+      clearTimeout(loadFallback);
+      if (root.classList.contains('loading')) root.classList.add('js-ready');
+      root.classList.remove('loading');
+    };
+  </script>
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
-  <canvas id="bg"></canvas>
+  <div class="intro-screen" aria-hidden="true">
+    <div class="intro-mark">AV.</div>
+    <div class="intro-track"></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
 
-  <header class="navbar">
-    <div class="logo">Aishwarya<span>Valsangkar</span></div>
-    <nav class="nav-links">
-      <a href="#home">Home</a>
+  <header class="navbar" aria-label="Primary navigation">
+    <a class="brand" href="#home" aria-label="Aishwarya Valsangkar, home">
+      <span class="brand-mark">AV.</span>
+      <span class="brand-name">Aishwarya Valsangkar</span>
+    </a>
+    <nav class="nav-links" id="primary-navigation" aria-label="Portfolio sections">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
+      <a class="nav-resume magnetic" href="#contact"><span>Resume</span></a>
+      <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <div class="mobile-menu-btn">☰</div>
+    <button class="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <main class="content">
-    <section id="home" class="hero fade-in">
-      <div class="hero-content glass-panel">
-        <h1>Aishwarya <span class="highlight">Valsangkar</span></h1>
-        <p style="font-size: 1.5rem; font-weight: 500; color: var(--text-main); margin-bottom: 0.5rem;">Software Developer</p>
-        <p>Building aesthetic, performant web experiences.</p>
-        <div class="cta-buttons">
-          <a href="#projects" class="btn primary">View Work</a>
-          <a href="#contact" class="btn secondary">Contact Me</a>
+    <section id="home" class="hero" aria-labelledby="hero-name">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="availability reveal-item"><span aria-hidden="true"></span>Open to global opportunities</div>
+          <h1 id="hero-name" class="hero-name reveal-item">
+            <span class="name-first">Aishwarya</span>
+            <span class="name-last">Valsangkar</span>
+          </h1>
+          <p class="hero-role reveal-item">Software Engineer &amp; Full Stack Developer</p>
+          <p class="hero-summary reveal-item">Building scalable backend systems, enterprise applications, and intelligent software solutions.</p>
+
+          <div class="technology-badges reveal-item" aria-label="Core technologies">
+            <span>.NET</span>
+            <span>C#</span>
+            <span>Python</span>
+            <span>SQL</span>
+          </div>
+
+          <div class="cta-buttons reveal-item">
+            <a href="#projects" class="btn primary magnetic"><span>Explore Projects</span></a>
+            <a href="#contact" class="btn secondary magnetic"><span>Download CV</span></a>
+          </div>
+
+          <div class="social-links reveal-item" aria-label="Social and contact links">
+            <a href="https://github.com/AishwaryaValsangkar28" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.38 6.84 9.74.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.64-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.48c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.56 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z"/></svg>
+            </a>
+            <a href="#contact" aria-label="LinkedIn profile — request the profile link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M8 10v8m0-12v2m4 2v8m0-5a3 3 0 0 1 6 0v5"/></g></svg>
+            </a>
+            <a href="mailto:valsangkaraishwarya987@gmail.com" aria-label="Email Aishwarya">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></g></svg>
+            </a>
+          </div>
         </div>
-        <div class="hero-stats">
-          <div class="stat-card">
-            <span>15+</span>
-            <p>Completed Projects</p>
+
+        <div class="hero-visual" aria-label="Interactive glass sculpture">
+          <canvas id="hero-rings" aria-hidden="true"></canvas>
+          <div class="ring-fallback" aria-hidden="true">
+            <span></span><span></span><span></span>
           </div>
-          <div class="stat-card">
-            <span>2+</span>
-            <p>Years Experience</p>
-          </div>
-          <div class="stat-card">
-            <span>10</span>
-            <p>Tools & Frameworks</p>
-          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal-item" aria-label="Professional highlights">
+        <div class="hero-stat">
+          <strong>3+</strong>
+          <span>Years of experience</span>
+        </div>
+        <div class="hero-stat">
+          <strong>15+</strong>
+          <span>Completed projects</span>
+        </div>
+        <div class="hero-stat hero-location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10q0 5-9 12Q3 15 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></g></svg>
+          <div><strong>Pune, India</strong><span>Open to relocation</span></div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="fade-in">
-      <div class="section-container glass-panel">
-        <h2>About Me</h2>
-        <p>
-          I’m a passionate Software Developer with 2+ years of experience in building backend
-          and full-stack applications using .NET, C#, Python, and SQL. I enjoy solving
-          real-world problems through clean code, scalable APIs, and efficient system
-          design. Currently open to global opportunities and exciting tech challenges.
-        </p>
-      </div>
-    </section>
-
-    <section id="skills" class="fade-in">
-      <div class="section-container glass-panel">
-        <h2>Technical Arsenal</h2>
-        <div class="skills-grid">
-          <div class="skill-tag">HTML5 & CSS3</div>
-          <div class="skill-tag">JavaScript (ES6+)</div>
-          <div class="skill-tag">MySql, PostgreSql, Sql</div>
-          <div class="skill-tag">React</div>
-          <div class="skill-tag">Three.js & WebGL</div>
-          <div class="skill-tag">Node.js</div>
-          <div class="skill-tag">Git & GitHub</div>
-          <div class="skill-tag">Python</div>
-          <div class="skill-tag">Java</div>
-          <div class="skill-tag">C#</div>
-          <div class="skill-tag">Angular</div>
-          <div class="skill-tag">LLM</div>
-          <div class="skill-tag">NLP</div>
+    <section id="about" aria-labelledby="about-heading">
+      <div class="about-layout">
+        <div class="about-intro">
+          <h2 id="about-heading" class="liquid-light">About <span>Me</span></h2>
+          <p class="about-lead">Engineering solutions that make a difference.</p>
+          <p>Software Engineer with 3+ years of experience building scalable APIs, enterprise applications and intelligent solutions using .NET, C#, Python and SQL.</p>
         </div>
+        <ul class="expertise" aria-label="Expertise">
+          <li>
+            <div class="expertise-card">
+              <svg viewBox="0 0 48 42" aria-hidden="true">
+                <path d="M12 11 2 21l10 10m24-20 10 10-10 10M29 5 19 37"/>
+              </svg>
+              <h3>Backend Engineering</h3>
+              <p>.NET · C# · Python</p>
+            </div>
+          </li>
+          <li>
+            <div class="expertise-card">
+              <svg viewBox="0 0 48 42" aria-hidden="true">
+                <path d="M27 29H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h35a2 2 0 0 1 2 2v6M19 29v8m-7 0h14"/>
+                <rect x="32" y="17" width="14" height="21" rx="2"/>
+                <path d="M39 34h.1"/>
+              </svg>
+              <h3>Full Stack Development</h3>
+              <p>Web &amp; Mobile</p>
+            </div>
+          </li>
+          <li>
+            <div class="expertise-card">
+              <svg viewBox="0 0 48 42" aria-hidden="true">
+                <path d="m24 2 20 10-20 10L4 12Zm-18 18-2 1 20 10 20-10-2-1M6 29l-2 1 20 10 20-10-2-1"/>
+              </svg>
+              <h3>System Integration</h3>
+              <p>APIs · Databases</p>
+            </div>
+          </li>
+          <li>
+            <div class="expertise-card">
+              <svg viewBox="0 0 48 42" aria-hidden="true">
+                <path id="brain-half" d="M24 9a6 6 0 0 0-12 0 6 6 0 0 0-4 11 7 7 0 0 0 3 13 6.5 6.5 0 0 0 13 0ZM8 20h6m-3 13q0-3 3-4M12 9l1 2"/>
+                <use href="#brain-half" transform="translate(48 0) scale(-1 1)"/>
+              </svg>
+              <h3>AI &amp; Automation</h3>
+              <p>LLMs · Workflows</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="experience" class="fade-in">
-      <div class="section-container glass-panel">
-        <h2>Experience</h2>
-        <div class="experience-timeline">
-          <div class="experience-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <h3>Software Engineer</h3>
-              <h4 class="company-name">Integrated Active Monitoring</h4>
-              <span class="timeline-date">2023 - Present</span>
-              <ul class="experience-details">
-                <li>Designed and developed backend modules using C#, .NET Core, ASP.NET Core, MVC, Entity Framework, and SQL Server.</li>
-                <li>Built and optimized RESTful APIs for data processing, authentication, and system integration.</li>
-                <li>Developed and tuned complex SQL queries, stored procedures, and relational data models across SQL Server and MySQL.</li>
-                <li>Implemented multithreading and event-driven patterns to maintain UI responsiveness and backend synchronization.</li>
-                <li>Created automated Python workers for data migration and scheduled background tasks across multiple databases.</li>
-                <li>Collaborated in Agile sprints, contributing to requirement analysis, sprint planning, code reviews, and production support.</li>
-                <li>Used Azure DevOps for work item tracking and Git for version control.</li>
-                <li>Improved system reliability by identifying root causes and troubleshooting defects across distributed modules.</li>
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="skills-layout">
+        <h2 id="skills-heading" class="liquid-light">Technical <span>Skills</span></h2>
+        <ul class="skills-grid">
+          <li>
+            <div class="skill-card">
+              <h3><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="4" width="42" height="17" rx="8"/><rect x="3" y="27" width="42" height="17" rx="8"/><path d="M11 12h2m22 0h2M11 35h2m22 0h2"/></svg>Backend</h3>
+              <ul class="skill-badges">
+                <li style="--brand: #ae68ff"><span><img src="/skills/dotnetcore.svg" alt="">.NET Core</span></li>
+                <li style="--brand: #bb76ff"><span><img src="/skills/csharp.svg" alt="">C#</span></li>
+                <li style="--brand: #409bff"><span><img src="/skills/dot-net.svg" alt="">ASP.NET Core</span></li>
+                <li style="--brand: #489bff"><span><img src="/skills/python.svg" alt="">Python</span></li>
+                <li style="--brand: #00c6b0"><span><img src="/skills/fastapi.svg" alt="">FastAPI</span></li>
               </ul>
             </div>
+          </li>
+          <li>
+            <div class="skill-card">
+              <h3><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="6" width="44" height="29" rx="5"/><path d="M24 35v8m-9 0h18"/></svg>Frontend &amp; Mobile</h3>
+              <ul class="skill-badges">
+                <li style="--brand: #61dafb"><span><img src="/skills/react.svg" alt="">React</span></li>
+                <li style="--brand: #f7df1e"><span><img src="/skills/javascript.svg" alt="">JavaScript</span></li>
+                <li style="--brand: #ff794a"><span><img src="/skills/html5.svg" alt=""><img src="/skills/css3.svg" alt="">HTML &amp; CSS</span></li>
+                <li style="--brand: #52c9ff"><span><img src="/skills/flutter.svg" alt="">Flutter</span></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="skill-card">
+              <h3><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="10" rx="18" ry="7"/><path d="M6 10v28a18 7 0 0 0 36 0V10M6 24a18 7 0 0 0 36 0"/></svg>Databases</h3>
+              <ul class="skill-badges">
+                <li style="--brand: #ff5353"><span><img src="/skills/microsoftsqlserver.svg" alt="">SQL Server</span></li>
+                <li style="--brand: #32a5ec"><span><img src="/skills/mysql.svg" alt="">MySQL</span></li>
+                <li style="--brand: #549ee5"><span><img src="/skills/postgresql.svg" alt="">PostgreSQL</span></li>
+                <li style="--brand: #b76aff"><span><img src="/skills/ef.svg" alt="">EF Core</span></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="skill-card">
+              <h3><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#brain-half" y="3"/><use href="#brain-half" transform="translate(48 3) scale(-1 1)"/></svg>AI &amp; LLM</h3>
+              <ul class="skill-badges">
+                <li><span><img src="/skills/langchain.svg" alt="">LangChain</span></li>
+                <li style="--brand: #779efe"><span><img src="/skills/gemini-color.svg" alt="">Gemini</span></li>
+                <li><span><img src="/skills/chip.svg" alt="">NLP</span></li>
+                <li><span><img src="/skills/openai.svg" alt="">Whisper</span></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="skill-card">
+              <h3><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 16A11 11 0 0 1 40 4l-7 7 5 5 7-7a11 11 0 0 1-14 14L11 43a4 4 0 0 1-6-6ZM18 16l-6-6-3 1-6-6 4-3 6 5-1 3m12 22 11 11a4 4 0 0 0 6-6L30 26"/></svg>Tools &amp; DevOps</h3>
+              <ul class="skill-badges tools-grid">
+                <li style="--brand: #ff6742"><span><img src="/skills/git.svg" alt="">Git</span></li>
+                <li><span><img src="/skills/github.svg" alt="">GitHub</span></li>
+                <li style="--brand: #00adef"><span><img src="/skills/windows8.svg" alt="">IIS Server</span></li>
+                <li style="--brand: #ff713d"><span><img src="/skills/postman.svg" alt="">Postman</span></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="skill-card">
+              <h3><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="24" r="7"/><circle cx="37" cy="9" r="7"/><circle cx="37" cy="39" r="7"/><path d="M16 20 31 12M16 28l15 8"/></svg>System Integration</h3>
+              <ul class="skill-badges">
+                <li><span><img src="/skills/code.svg" alt="">REST APIs</span></li>
+                <li><span><img src="/skills/apachekafka.svg" alt="">Kafka</span></li>
+                <li><span><img src="/skills/gear.svg" alt="">Background Workers</span></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-heading">
+      <div class="experience-layout">
+        <h2 id="experience-heading" class="liquid-light">Professional <span>Experience</span></h2>
+        <div class="employment">
+          <div class="job-timeline" aria-hidden="true">
+            <span class="job-node"></span>
+            <span class="job-line"></span>
           </div>
+          <article class="job-panel" aria-labelledby="job-title">
+            <header class="job-header">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="3" y="14" width="42" height="29" rx="4"/>
+                <path d="M16 14V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5"/>
+              </svg>
+              <div>
+                <h3 id="job-title">Software Engineer</h3>
+                <p class="job-company">Integrated Active Monitoring</p>
+              </div>
+              <span class="job-date"><time datetime="2023">2023</time> &mdash; Present</span>
+            </header>
+            <ul class="contributions">
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m13 14-11 10 11 10m22-20 11 10-11 10M29 6 19 42"/></svg>
+                <div>
+                  <h4>Backend Development</h4>
+                  <p>Built enterprise applications with .NET, C# and ASP.NET Core.</p>
+                </div>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 27a9 9 0 0 0 13 0l8-8A9 9 0 0 0 28 6l-5 5m5 10a9 9 0 0 0-13 0l-8 8a9 9 0 0 0 13 13l5-5"/></svg>
+                <div>
+                  <h4>API &amp; System Integration</h4>
+                  <p>Developed REST APIs and integrated enterprise systems.</p>
+                </div>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="11" rx="18" ry="7"/><path d="M6 11v26a18 7 0 0 0 36 0V11M6 24a18 7 0 0 0 36 0"/></svg>
+                <div>
+                  <h4>Database Engineering</h4>
+                  <p>Optimized SQL queries, stored procedures and data models.</p>
+                </div>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19.9 7.5 20.7 3.3 27.3 3.3 28.1 7.5 32.8 9.4 36.3 7 41 11.7 38.6 15.2 40.5 19.9 44.7 20.7 44.7 27.3 40.5 28.1 38.6 32.8 41 36.3 36.3 41 32.8 38.6 28.1 40.5 27.3 44.7 20.7 44.7 19.9 40.5 15.2 38.6 11.7 41 7 36.3 9.4 32.8 7.5 28.1 3.3 27.3 3.3 20.7 7.5 19.9 9.4 15.2 7 11.7 11.7 7 15.2 9.4Z"/><circle cx="24" cy="24" r="7"/></svg>
+                <div>
+                  <h4>Automation &amp; Reliability</h4>
+                  <p>Automated data synchronization using Python workers.</p>
+                </div>
+              </li>
+            </ul>
+            <ul class="skill-badges job-stack" aria-label="Technologies used">
+              <li style="--brand: #ae68ff"><span>.NET</span></li>
+              <li style="--brand: #bb76ff"><span>C#</span></li>
+              <li style="--brand: #489bff"><span>Python</span></li>
+              <li style="--brand: #ff5353"><span>SQL Server</span></li>
+              <li><span>REST APIs</span></li>
+              <li style="--brand: #00adef"><span>IIS</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="certifications" class="fade-in">
-      <div class="section-container glass-panel">
-        <h2>Certifications</h2>
-        <div class="certifications-grid">
-          <div class="cert-card">
-            <h3>Microsoft Certified: Azure AI Fundamentals</h3>
-            <p>Microsoft</p>
-            <span>Credential ID: 242B08DE43FBC3BA<br>Certification number: EA47AC-4D0872<br>Earned: June 16, 2024</span>
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="projects-layout">
+        <h2 id="projects-heading" class="liquid-light">Featured <span>Projects</span></h2>
+        <ul class="projects-grid">
+          <li>
+            <article class="project-card">
+              <div class="project-demo demo-voice" aria-hidden="true">
+                <svg viewBox="0 0 320 230" fill="#faf8ff">
+                  <path d="M0 0h320v19H0Z" fill="currentColor" opacity=".12"/>
+                  <g fill="currentColor"><circle cx="16" cy="10" r="3"/><circle cx="27" cy="10" r="3"/><circle cx="38" cy="10" r="3"/></g>
+                  <path class="demo-stroke" d="M87 43v6m5-12v17m5-22v26m5-20v14m5-9v5"/>
+                  <text x="120" y="50">Voice Assistant</text>
+                  <g class="voice-bars"><rect x="19" y="113" width="3.3" height="6" rx="1.6" style="animation-delay:-0ms"/>
+                  <rect x="28" y="110" width="3.3" height="12" rx="1.6" style="animation-delay:-137ms"/>
+                  <rect x="37" y="103.5" width="3.3" height="25" rx="1.6" style="animation-delay:-274ms"/>
+                  <rect x="46" y="109.5" width="3.3" height="13" rx="1.6" style="animation-delay:-411ms"/>
+                  <rect x="55" y="105.5" width="3.3" height="21" rx="1.6" style="animation-delay:-548ms"/>
+                  <rect x="64" y="95" width="3.3" height="42" rx="1.6" style="animation-delay:-685ms"/>
+                  <rect x="73" y="105" width="3.3" height="22" rx="1.6" style="animation-delay:-822ms"/>
+                  <rect x="82" y="110" width="3.3" height="12" rx="1.6" style="animation-delay:-959ms"/>
+                  <rect x="91" y="107.5" width="3.3" height="17" rx="1.6" style="animation-delay:-1096ms"/>
+                  <rect x="100" y="113.5" width="3.3" height="5" rx="1.6" style="animation-delay:-1233ms"/></g>
+                  <g transform="translate(320 0) scale(-1 1)"><g class="voice-bars"><rect x="19" y="113" width="3.3" height="6" rx="1.6" style="animation-delay:-0ms"/>
+                  <rect x="28" y="110" width="3.3" height="12" rx="1.6" style="animation-delay:-137ms"/>
+                  <rect x="37" y="103.5" width="3.3" height="25" rx="1.6" style="animation-delay:-274ms"/>
+                  <rect x="46" y="109.5" width="3.3" height="13" rx="1.6" style="animation-delay:-411ms"/>
+                  <rect x="55" y="105.5" width="3.3" height="21" rx="1.6" style="animation-delay:-548ms"/>
+                  <rect x="64" y="95" width="3.3" height="42" rx="1.6" style="animation-delay:-685ms"/>
+                  <rect x="73" y="105" width="3.3" height="22" rx="1.6" style="animation-delay:-822ms"/>
+                  <rect x="82" y="110" width="3.3" height="12" rx="1.6" style="animation-delay:-959ms"/>
+                  <rect x="91" y="107.5" width="3.3" height="17" rx="1.6" style="animation-delay:-1096ms"/>
+                  <rect x="100" y="113.5" width="3.3" height="5" rx="1.6" style="animation-delay:-1233ms"/></g></g>
+                  <circle class="mic-pulse" cx="160" cy="116" r="50" fill="#aa69ff" fill-opacity=".12" stroke="#c69aff40"/>
+                  <circle cx="160" cy="116" r="38" fill="#743ac1" stroke="#cc9fff" stroke-width="2.5" class="demo-glow"/>
+                  <rect x="153" y="97" width="14" height="25" rx="7" fill="white"/>
+                  <path d="M147 116a13 13 0 0 0 26 0m-13 13v7" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <rect class="demo-box" x="93" y="171" width="134" height="29" rx="14"/>
+                  <g class="voice-status" text-anchor="middle"><text x="160" y="190">Listening...</text><text x="160" y="190">Processing...</text><text x="160" y="190">Responding...</text></g>
+                  <path class="demo-wave" d="M0 202Q38 216 86 222T211 221T320 206V230H0Z"/><path class="demo-wave" d="M0 218Q37 198 94 222T223 220T320 206V230H0Z"/>
+                </svg>
+              </div>
+              <div class="project-info">
+                <h3>Voice Assistant</h3>
+                <p>AI-powered voice commands and real-time responses.</p>
+                <ul class="skill-badges project-tags" aria-label="Technology stack">
+                  <li style="--brand: #489bff"><span>Python</span></li>
+                  <li><span>NLP</span></li>
+                  <li><span>LLMs</span></li>
+                </ul>
+                <button type="button" class="view-project" aria-haspopup="dialog" aria-label="View Project: Voice Assistant">View Project <span aria-hidden="true">&rarr;</span></button>
+              </div>
+              <template>
+                <p>A Python assistant turns spoken commands into tasks and answers aloud.</p>
+                <h4>Key features</h4>
+                <ul>
+                  <li>Recognizes speech and processes spoken commands.</li>
+                  <li>Uses NLP and language models to interpret requests.</li>
+                  <li>Searches the web, launches apps, checks weather and controls the camera.</li>
+                  <li>Reads responses aloud using text-to-speech.</li>
+                </ul>
+              </template>
+            </article>
+          </li>
+          <li>
+            <article class="project-card">
+              <div class="project-demo demo-sql" aria-hidden="true">
+                <svg viewBox="0 0 320 230" fill="#faf8ff">
+                  <path d="M0 0h320v19H0Z" fill="currentColor" opacity=".12"/>
+                  <g fill="currentColor"><circle cx="16" cy="10" r="3"/><circle cx="27" cy="10" r="3"/><circle cx="38" cy="10" r="3"/></g>
+                  <g class="demo-stroke" transform="translate(110 29)"><ellipse rx="9" ry="3.5"/><path d="M-9 0v14a9 3.5 0 0 0 18 0V0M-9 7a9 3.5 0 0 0 18 0"/></g>
+                  <text x="131" y="42">Text-to-SQL</text>
+                  <rect class="demo-box" x="16" y="56" width="288" height="34" rx="15"/>
+                  <text x="30" y="78" class="sql-prompt" font-size="14">Show total sales by region</text>
+                  <path d="m275 72 17-6-6 16-3-7z" fill="#cf9aff" class="demo-glow"/>
+                  <rect x="16" y="97" width="288" height="48" rx="8" fill="#8981ff0a"/>
+                  <rect x="16" y="99" width="53" height="44" rx="8" fill="#709cff15"/>
+                  <text x="29" y="125" fill="#73caff" font-size="13">SQL</text>
+                  <g class="sql-lines" font-family="monospace" font-size="11.8">
+                    <text x="78" y="110"><tspan>SELECT</tspan> region, <tspan>SUM</tspan>(sales)</text>
+                    <text x="78" y="125"><tspan>FROM</tspan> orders</text>
+                    <text x="78" y="140"><tspan>GROUP BY</tspan> region;</text>
+                  </g>
+                  <g class="sql-table" font-size="12">
+                    <rect class="demo-box" x="16" y="151" width="288" height="71" rx="9"/>
+                    <path d="M16 175h288m-288 23h288M162 151v71" stroke="#aaa0e444"/>
+                    <text x="36" y="167">region</text><text x="179" y="167">total_sales</text>
+                    <text x="36" y="191">North</text><text x="179" y="191">128,450</text>
+                    <text x="36" y="214">South</text><text x="179" y="214">97,320</text>
+                    <path class="sql-success" d="m277 163 4 4 8-9" stroke="#58fbc6" stroke-width="2" fill="none"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="project-info">
+                <h3>Text-to-SQL Query Generator</h3>
+                <p>Turns natural language requests into SQL queries.</p>
+                <ul class="skill-badges project-tags" aria-label="Technology stack">
+                  <li style="--brand: #489bff"><span>Python</span></li>
+                  <li style="--brand: #779efe"><span>Gemini</span></li>
+                  <li><span>LangChain</span></li>
+                </ul>
+                <button type="button" class="view-project" aria-haspopup="dialog" aria-label="View Project: Text-to-SQL Query Generator">View Project <span aria-hidden="true">&rarr;</span></button>
+              </div>
+              <template>
+                <p>Users can ask questions about their data in everyday language and read the results without writing SQL.</p>
+                <h4>Key features</h4>
+                <ul>
+                  <li>Interprets natural language questions.</li>
+                  <li>Combines Google Gemini and LangChain to generate SQL queries.</li>
+                  <li>Presents database results in a readable table.</li>
+                </ul>
+              </template>
+            </article>
+          </li>
+          <li>
+            <article class="project-card">
+              <div class="project-demo demo-rfid" aria-hidden="true">
+                <svg viewBox="0 0 320 230" fill="#faf8ff">
+                  <path d="M0 0h320v19H0Z" fill="currentColor" opacity=".12"/>
+                  <g fill="currentColor"><circle cx="16" cy="10" r="3"/><circle cx="27" cy="10" r="3"/><circle cx="38" cy="10" r="3"/></g>
+                  <path class="demo-stroke" d="M89 31q-9 9 0 18m14-18q9 9 0 18M93 35q-5 5 0 10m6-10q5 5 0 10"/>
+                  <circle cx="96" cy="40" r="2" fill="currentColor"/><text x="119" y="45">RFID Encoding</text>
+                  <rect class="demo-box" x="14" y="64" width="155" height="136" rx="9"/>
+                  <path class="demo-stroke" d="M47 101V89h12m65 0h12v12m0 47v12h-12m-65 0H47v-12"/>
+                  <path class="demo-stroke demo-glow" stroke-width="4" d="M71 120q20-20 40 0m-33 7q13-14 26 0m-19 7q6-7 12 0"/>
+                  <circle cx="91" cy="140" r="2.5" fill="currentColor"/>
+                  <path class="scan-line demo-glow" d="M42 91h98" stroke="currentColor" stroke-width="2"/>
+                  <text x="91" y="188" font-size="12" text-anchor="middle">Scanning Tags...</text>
+                  <rect class="demo-box" x="179" y="64" width="127" height="136" rx="9"/>
+                  <text x="190" y="83" font-size="12">Tag Queue</text>
+                  <g transform="translate(179 92)" class="epc epc-1">
+                    <path d="M0 0h127" stroke="#abfff627"/>
+                    <path d="M12 17l7-7h7v7l-7 7z" fill="none" stroke="white"/><circle cx="23" cy="13" r="1" fill="white"/>
+                    <text x="35" y="21" font-size="11">EPC-10001</text>
+                    <path class="epc-check" d="m105 17 4 4 7-9" fill="none" stroke="#53ffb3" stroke-width="2"/>
+                  </g>
+                  <g transform="translate(179 126)" class="epc epc-2">
+                    <path d="M0 0h127" stroke="#abfff627"/>
+                    <path d="M12 17l7-7h7v7l-7 7z" fill="none" stroke="white"/><circle cx="23" cy="13" r="1" fill="white"/>
+                    <text x="35" y="21" font-size="11">EPC-10002</text>
+                    <path class="epc-check" d="m105 17 4 4 7-9" fill="none" stroke="#53ffb3" stroke-width="2"/>
+                  </g>
+                  <g transform="translate(179 160)" class="epc epc-3">
+                    <path d="M0 0h127" stroke="#abfff627"/>
+                    <path d="M12 17l7-7h7v7l-7 7z" fill="none" stroke="white"/><circle cx="23" cy="13" r="1" fill="white"/>
+                    <text x="35" y="21" font-size="11">EPC-10003</text>
+                    <path class="epc-check" d="m105 17 4 4 7-9" fill="none" stroke="#53ffb3" stroke-width="2"/>
+                  </g>
+                  <path class="demo-wave" d="M0 202Q38 216 86 222T211 221T320 206V230H0Z"/><path class="demo-wave" d="M0 218Q37 198 94 222T223 220T320 206V230H0Z"/>
+                </svg>
+              </div>
+              <div class="project-info">
+                <h3>Bulk Encoding App</h3>
+                <p>RFID bulk encoding and automated EPC generation.</p>
+                <ul class="skill-badges project-tags" aria-label="Technology stack">
+                  <li style="--brand: #ae68ff"><span>.NET</span></li>
+                  <li style="--brand: #bb76ff"><span>C#</span></li>
+                  <li style="--brand: #50e5dc"><span>RFID</span></li>
+                </ul>
+                <button type="button" class="view-project" aria-haspopup="dialog" aria-label="View Project: Bulk Encoding App">View Project <span aria-hidden="true">&rarr;</span></button>
+              </div>
+              <template>
+                <p>The application connects to an RFID reader to encode multiple tags in one workflow.</p>
+                <h4>Key features</h4>
+                <ul>
+                  <li>Detects tags through an integrated RFID reader.</li>
+                  <li>Generates electronic product codes (EPCs) automatically.</li>
+                  <li>Handles multi-tag encoding through backend APIs built with .NET and C#.</li>
+                </ul>
+              </template>
+            </article>
+          </li>
+          <li>
+            <article class="project-card">
+              <div class="project-demo demo-sync" aria-hidden="true">
+                <svg viewBox="0 0 320 230" fill="#faf8ff">
+                  <path d="M0 0h320v19H0Z" fill="currentColor" opacity=".12"/>
+                  <g fill="currentColor"><circle cx="16" cy="10" r="3"/><circle cx="27" cy="10" r="3"/><circle cx="38" cy="10" r="3"/></g>
+                  <path d="M94 38a10 10 0 0 1 19-2l1-6m-1 6h-6m7 6a10 10 0 0 1-19 2l-1 6m1-6h6" class="demo-stroke"/>
+                  <text x="128" y="45">Database Sync</text>
+                  <g class="demo-stroke demo-glow">
+                    <g transform="translate(74 87)" color="#b790ff"><path d="M-27 0v36a27 9 0 0 0 54 0V0" fill="currentColor" fill-opacity=".23"/><ellipse rx="27" ry="9" fill="currentColor" fill-opacity=".35"/><path d="M-27 18a27 9 0 0 0 54 0"/></g>
+                    <g transform="translate(246 87)" color="#ffc375"><path d="M-27 0v36a27 9 0 0 0 54 0V0" fill="currentColor" fill-opacity=".23"/><ellipse rx="27" ry="9" fill="currentColor" fill-opacity=".35"/><path d="M-27 18a27 9 0 0 0 54 0"/></g>
+                  </g>
+                  <path class="demo-stroke" d="M136 111h48m-42-6-6 6 6 6m36-12 6 6-6 6"/>
+                  <circle class="packet demo-glow" cx="108" cy="107" r="3" fill="#d5b2ff"/>
+                  <circle class="packet reverse demo-glow" cx="108" cy="115" r="3" fill="#ffd792"/>
+                  <g text-anchor="middle" font-size="14"><text x="74" y="157">System A</text><text x="246" y="157">System B</text></g>
+                  <rect class="demo-box" x="20" y="180" width="280" height="31" rx="15"/>
+                  <circle class="sync-ok" cx="41" cy="195" r="5" fill="#43db99"/>
+                  <text x="54" y="200" font-size="12">Sync Active</text><path d="M142 187v16" stroke="#ada6dc"/>
+                  <text x="166" y="200" font-size="11">Last Sync: Just now</text>
+                </svg>
+              </div>
+              <div class="project-info">
+                <h3>Database Synchronization</h3>
+                <p>Automates data exchange between enterprise systems.</p>
+                <ul class="skill-badges project-tags" aria-label="Technology stack">
+                  <li style="--brand: #489bff"><span>Python</span></li>
+                  <li style="--brand: #54bcff"><span>SQL</span></li>
+                  <li><span>Delta Sync</span></li>
+                </ul>
+                <button type="button" class="view-project" aria-haspopup="dialog" aria-label="View Project: Database Synchronization">View Project <span aria-hidden="true">&rarr;</span></button>
+              </div>
+              <template>
+                <p>Python background workers exchange data between enterprise systems in both directions.</p>
+                <h4>Key features</h4>
+                <ul>
+                  <li>Uses delta synchronization to transfer changed records.</li>
+                  <li>Applies validation rules to incoming data.</li>
+                  <li>Records synchronization activity in structured logs.</li>
+                </ul>
+              </template>
+            </article>
+          </li>
+        </ul>
+      </div>
+      <dialog class="project-dialog" aria-labelledby="project-title">
+        <div class="dialog-content">
+          <button type="button" class="close-project" aria-label="Close project details" autofocus>&times;</button>
+          <h3 id="project-title"></h3>
+          <div class="dialog-columns">
+            <figure><figcaption>Simulated preview</figcaption></figure>
+            <div class="project-details"></div>
           </div>
-          <div class="cert-card">
-            <h3>German A1 Zertifikat</h3>
-            <p>Goethe-Institut, Pune</p>
-            <span>Proven language proficiency in German.</span>
+          <h4>Technology stack</h4>
+          <div class="dialog-stack"></div>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="certifications" aria-labelledby="certifications-heading">
+      <div class="cert-layout">
+        <h2 id="certifications-heading" class="liquid-light">Certifications</h2>
+        <ul class="certifications-grid">
+          <li>
+            <article class="cert-card">
+              <div class="cert-emblem cert-microsoft" aria-hidden="true">
+                <svg viewBox="0 0 42 42" focusable="false">
+                  <path fill="#f35325" d="M0 0h20v20H0z"/>
+                  <path fill="#81bc06" d="M22 0h20v20H22z"/>
+                  <path fill="#05a6f0" d="M0 22h20v20H0z"/>
+                  <path fill="#ffba08" d="M22 22h20v20H22z"/>
+                </svg>
+              </div>
+              <p class="cert-issuer">Microsoft</p>
+              <h3>Azure AI Fundamentals</h3>
+              <p class="cert-summary">Earned June 2024</p>
+              <button type="button" aria-haspopup="dialog" aria-label="View credential for Azure AI Fundamentals">View Credential <span aria-hidden="true">&rarr;</span></button>
+              <template>
+                <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+                <p class="cert-issuer">Microsoft</p>
+                <p>Artificial Intelligence &amp; Cloud</p>
+                <dl>
+                  <dt>Earned</dt><dd><time datetime="2024-06-16">June 16, 2024</time></dd>
+                  <dt>Credential ID</dt><dd>242B08DE43FBC3BA</dd>
+                  <dt>Certification number</dt><dd>EA47AC-4D0872</dd>
+                </dl>
+              </template>
+            </article>
+          </li>
+          <li>
+            <article class="cert-card">
+              <div class="cert-emblem cert-goethe" aria-hidden="true">
+                <svg viewBox="0 0 100 100" focusable="false">
+                  <path d="M20 14h60a13 13 0 0 1 13 13v35a13 13 0 0 1-13 13H41L20 92l2-17a14 14 0 0 1-15-13V27a13 13 0 0 1 13-13Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+                  <text x="50" y="59" font-size="38" font-weight="700" text-anchor="middle" fill="currentColor">A1</text>
+                </svg>
+              </div>
+              <p class="cert-issuer">Goethe-Institut, Pune</p>
+              <h3>Goethe-Zertifikat A1</h3>
+              <p class="cert-summary">German language proficiency</p>
+              <button type="button" aria-haspopup="dialog" aria-label="View credential for Goethe-Zertifikat A1">View Credential <span aria-hidden="true">&rarr;</span></button>
+              <template>
+                <h3>Goethe-Zertifikat A1</h3>
+                <p class="cert-issuer">Goethe-Institut, Pune</p>
+                <p>Language Certification</p>
+                <p>German language proficiency</p>
+              </template>
+            </article>
+          </li>
+          <li>
+            <article class="cert-card">
+              <div class="cert-emblem cert-python" aria-hidden="true">
+                <img src="/skills/python.svg" alt="">
+              </div>
+              <p class="cert-issuer">Udemy</p>
+              <h3>Python Course</h3>
+              <p class="cert-summary">Hands-on Python training</p>
+              <button type="button" aria-haspopup="dialog" aria-label="View credential for Python Course">View Credential <span aria-hidden="true">&rarr;</span></button>
+              <template>
+                <h3>Python Course</h3>
+                <p class="cert-issuer">Udemy</p>
+                <p>Programming</p>
+                <p>Hands-on Python development training</p>
+              </template>
+            </article>
+          </li>
+        </ul>
+      </div>
+      <dialog class="cert-dialog" aria-labelledby="credential-title">
+        <div class="cert-sheet">
+          <button class="cert-close" type="button" aria-label="Close credential" autofocus>&times;</button>
+          <div class="cert-details"></div>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact-layout">
+        <header class="contact-intro">
+          <h2 id="contact-heading" class="liquid-light">Let&rsquo;s <span>Get in Touch</span></h2>
+          <p>Open to new opportunities, collaborations and meaningful projects.</p>
+        </header>
+        <div class="contact-grid">
+          <div class="contact-side">
+            <div class="mail-art" aria-hidden="true">
+              <svg class="mail-fallback" viewBox="0 0 480 280">
+                <defs>
+                  <linearGradient id="mail-glass" x2=".4" y2="1">
+                    <stop stop-color="#ffeaff" stop-opacity=".9"/>
+                    <stop offset=".4" stop-color="#9672f2" stop-opacity=".25"/>
+                    <stop offset=".8" stop-color="#8443df" stop-opacity=".36"/>
+                    <stop offset="1" stop-color="#e4b9ff"/>
+                  </linearGradient>
+                </defs>
+                <g transform="rotate(-12 240 135)" stroke="#e0b2ff" fill="url(#mail-glass)">
+                  <ellipse cx="240" cy="152" rx="190" ry="53" fill="none" stroke-width="1"/>
+                  <rect x="140" y="56" width="200" height="140" rx="16" stroke-width="5"/>
+                  <path d="M149 190l91-80 91 80M144 64l86 76q10 8 20 0l86-76Z" stroke-width="4" stroke-linejoin="round"/>
+                </g>
+              </svg>
+              <canvas class="mail-canvas"></canvas>
+            </div>
+            <div class="contact-links">
+              <a href="mailto:valsangkaraishwarya987@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+                Email me
+              </a>
+              <a class="contact-linkedin" href="https://www.linkedin.com/in/aishwarya-valsangkar-a44aa3248/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2ZM6 10v9h3v-9Zm1.5-5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM11 10v9h3v-5q0-1.6 1.4-1.6T17 14v5h2.8v-5.6q0-3.6-3.2-3.6-1.8 0-2.7 1.4V10Z"/></svg>
+                Connect on LinkedIn
+              </a>
+              <a href="https://github.com/AishwaryaValsangkar28" target="_blank" rel="noopener noreferrer">
+                <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.38 6.84 9.74.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.64-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.48c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.56 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z"/></svg>
+                Explore my GitHub
+              </a>
+            </div>
           </div>
-          <div class="cert-card">
-            <h3>Python Course</h3>
-            <p>Udemy</p>
-            <span>Completed hands-on Python development training.</span>
-          </div>
+          <form class="contact-form" action="https://formsubmit.co/ajax/valsangkaraishwarya987@gmail.com" method="post" aria-labelledby="message-heading">
+            <h3 id="message-heading">Send a message</h3>
+            <div class="contact-field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="name-error">
+              <small id="name-error"></small>
+            </div>
+            <div class="contact-field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="Your email" required aria-describedby="email-error">
+              <small id="email-error"></small>
+            </div>
+            <div class="contact-field full-field">
+              <label for="contact-subject">Subject</label>
+              <input id="contact-subject" name="subject" type="text" placeholder="What&rsquo;s on your mind?" required aria-describedby="subject-error">
+              <small id="subject-error"></small>
+            </div>
+            <div class="contact-field full-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about your project or opportunity..." required aria-describedby="message-error"></textarea>
+              <small id="message-error"></small>
+            </div>
+            <button type="submit" class="send-message magnetic">
+              <span>Send Message</span>
+              <svg class="send-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10 22 2l-8 20-4-8zM10 14 22 2"/></svg>
+              <svg class="send-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+            </button>
+            <div class="form-status" role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
-
-    <section id="projects" class="fade-in">
-      <div class="section-container">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-          <div class="project-card glass-panel">
-            <div class="project-img voice-assistant-img"></div>
-            <h3>Voice Assistant</h3>
-            <p>Built a <strong>Python-based voice assistant</strong> that processes spoken commands and performs tasks like web search,
-              app launch, weather updates, and camera operations. Integrated <strong>LLMs</strong>, <strong>NLP</strong>, <strong>speech recognition</strong>, and <strong>text-to-speech</strong> for
-              real-time interactive responses.</p>
-            <div class="project-actions">
-              <a href="#contact" class="project-action">Request Demo</a>
-              <a href="#contact" class="project-action secondary">Ask About Tech</a>
-            </div>
-          </div>
-          <div class="project-card glass-panel">
-            <div class="project-img text-to-sql-img"></div>
-            <h3>Text-to-SQL Query Generator</h3>
-            <p>Developed an <strong>AI-powered system</strong> that converts natural language queries into secure <strong>SQL</strong> using <strong>Google Gemini (LLM)</strong>
-              and <strong>LangChain</strong> with human-readable results.</p>
-            <div class="project-actions">
-              <a href="#contact" class="project-action">Learn More</a>
-              <a href="#contact" class="project-action secondary">Talk Details</a>
-            </div>
-          </div>
-          <div class="project-card glass-panel">
-            <div class="project-img bulk-encoding-img"></div>
-            <h3>Bulk Encoding App</h3>
-            <p>Designed a <strong>.NET-based RFID</strong> bulk encoding system and automated <strong>EPC generation</strong>. Enabled efficient multi-tag
-              encoding workflows through reader integration and scalable <strong>backend APIs</strong> using <strong>C#</strong>.</p>
-            <div class="project-actions">
-              <a href="#contact" class="project-action">See Use Cases</a>
-              <a href="#contact" class="project-action secondary">Discuss Integration</a>
-            </div>
-          </div>
-          <div class="project-card glass-panel">
-            <div class="project-img database-sync-img"></div>
-            <h3>Database Synchronization</h3>
-            <p>Automated <strong>bidirectional data synchronization</strong> between enterprise systems using <strong>Python script workers</strong> and <strong>SQL</strong>. Implemented
-              <strong>delta sync</strong>, validation rules, and structured logging to ensure data accuracy and reliability.</p>
-            <div class="project-actions">
-              <a href="#contact" class="project-action">Request Architecture</a>
-              <a href="#contact" class="project-action secondary">Ask About Scale</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="fade-in">
-      <div class="section-container glass-panel">
-        <h2>Get In Touch</h2>
-        <p>Ready to build something impactful? I’m available for freelance work, collaboration, and full-time roles.</p>
-        <form class="contact-form">
-          <input type="text" placeholder="Name" required />
-          <input type="email" placeholder="Email" required />
-          <textarea placeholder="Message" rows="5" required></textarea>
-          <button type="submit" class="btn primary">Send Message</button>
-          <div class="form-status" aria-live="polite"></div>
-        </form>
-      </div>
-    </section>
-
-    <footer>
-      <p>&copy; 2026 Aishwarya Valsangkar. Designed with Three.js.</p>
+    <footer class="contact-footer">
+      <span>&copy; Aishwarya Valsangkar</span>
+      <a href="#home" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a>
     </footer>
   </main>
   <script type="module" src="./main.js"></script>
