@@ -259,18 +259,6 @@ h2::after {
   z-index: 1;
 }
 
-/* Animations Scroll Classes */
-.fade-in {
-  opacity: 0;
-  transform: translateY(40px) scale(0.95);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
 /* Responsive */
 @media (max-width: 900px) {
   h1 {
@@ -742,28 +730,18 @@ section {
 .ring-fallback {
   display: none;
   position: absolute;
-  inset: 14% 10%;
-  place-items: center;
-  transform: rotate(-12deg);
+  inset: 0;
+  background: center / contain no-repeat url('/images/glass-rings.webp');
 }
 
-.ring-fallback span {
-  position: absolute;
-  width: 56%;
-  aspect-ratio: 1;
-  border: 18px solid rgba(192, 132, 252, 0.72);
-  border-radius: 50%;
-  box-shadow:
-    inset 8px 8px 18px rgba(233, 213, 255, 0.30),
-    0 0 28px rgba(139, 92, 246, 0.24);
+.social-links a:focus-visible {
+  outline: 2px solid #efdfff;
+  outline-offset: 4px;
 }
 
-.ring-fallback span:nth-child(2) {
-  transform: rotate(60deg) translate(24%, 18%);
-}
-
-.ring-fallback span:nth-child(3) {
-  transform: rotate(-60deg) translate(-24%, 18%);
+.offscreen :is(.job-node, .cert-emblem),
+.offscreen :is(.job-date, .cert-emblem)::before {
+  animation-play-state: paused;
 }
 
 .hero-stats {
@@ -810,12 +788,12 @@ section {
 }
 
 .js-ready .reveal-item:nth-child(2) { animation-delay: 0.08s; }
-.js-ready .hero-role.reveal-item { animation-delay: 0.22s; }
-.js-ready .hero-summary.reveal-item { animation-delay: 0.28s; }
-.js-ready .technology-badges.reveal-item { animation-delay: 0.34s; }
-.js-ready .cta-buttons.reveal-item { animation-delay: 0.40s; }
-.js-ready .social-links.reveal-item { animation-delay: 0.46s; }
-.js-ready .hero-stats.reveal-item { animation-delay: 0.52s; }
+.js-ready .hero-role.reveal-item { animation-delay: 110ms; }
+.js-ready .hero-summary.reveal-item { animation-delay: 140ms; }
+.js-ready .technology-badges.reveal-item { animation-delay: 170ms; }
+.js-ready .cta-buttons.reveal-item { animation-delay: 200ms; }
+.js-ready .social-links.reveal-item { animation-delay: 230ms; }
+.js-ready .hero-stats.reveal-item { animation-delay: 260ms; }
 
 @keyframes heroReveal {
   to {

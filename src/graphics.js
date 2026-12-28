@@ -1,0 +1,28 @@
+// Explicit exports keep the dynamic WebGL bundle tree-shakeable.
+export {
+  AdditiveBlending,
+  Box3,
+  BufferAttribute,
+  BufferGeometry,
+  Curve,
+  DoubleSide,
+  ExtrudeGeometry,
+  Group,
+  MathUtils,
+  Mesh,
+  MeshBasicMaterial,
+  OrthographicCamera,
+  PlaneGeometry,
+  Points,
+  Raycaster,
+  SRGBColorSpace,
+  Scene,
+  ShaderMaterial,
+  Shape,
+  SphereGeometry,
+  TorusGeometry,
+  TubeGeometry,
+  Vector2,
+  Vector3,
+  WebGLRenderer
+} from 'three';
